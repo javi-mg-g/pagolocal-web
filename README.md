@@ -17,6 +17,7 @@ Web pública de PagoLocal. Se publica con **GitHub Pages** en `https://pagolocal
 
 - `web.css`: estilos de Inicio, Comercios y Restauración.
 - `web.js`: idiomas (ES · VA · EN) y el botón mensual/anual de precios.
+- `visitas.js`: contador de visitas propio (sin cookies). Para medir otra página, añade `<script src="visitas.js" defer></script>` antes de `</body>`. Los datos se ven en el dashboard admin → Web pública.
 - `styles.css`: estilos de las demás páginas (legales, ayuda, entradas…). No mezclar.
 
 ## Cómo cambiar cosas
