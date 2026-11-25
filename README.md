@@ -1,43 +1,33 @@
 # pagolocal-web
 
-Web pública de PagoLocal — landing, política de privacidad, términos y restablecimiento de contraseña.
+Web pública de PagoLocal. Se publica con **GitHub Pages** en `https://pagolocal.xyz` (cada push a `main` se despliega solo).
 
-Servida con **GitHub Pages** → `https://pagolocal.xyz`
+## Páginas
 
-## Estructura
+| Página | Para quién | Archivo |
+|---|---|---|
+| Inicio | Vecinos (usuarios de la app) | `index.html` |
+| Comercios | Tiendas y servicios | `comercios.html` |
+| Restauración | Bares y restaurantes | `restauracion.html` |
+| (antigua) | Redirige a `comercios.html` para no romper enlaces viejos | `negocios.html` |
+| Entradas | Eventos y venta de entradas | `entradas.html` |
+| Ayuda, legales, reset… | — | `ayuda.html`, `privacy.html`, `terms.html`, `reset.html`, `canjear.html`, `404.html`, `v.html`, `p/` |
 
-```
-.
-├── index.html              # Landing principal
-├── privacy.html            # Política de Privacidad (RGPD)
-├── terms.html              # Términos y Condiciones
-├── reset.html              # Restablecimiento de contraseña (recibe ?token=...&tipo=usuario|comercio)
-├── styles.css              # Estilos compartidos (paleta, header, footer, modal, botones)
-├── CNAME                   # Dominio personalizado (pagolocal.xyz)
-├── .nojekyll               # Desactiva Jekyll en GitHub Pages
-├── .well-known/
-│   └── assetlinks.json     # Verificación de Universal Links para Android
-└── README.md
-```
+## Estilos y textos
 
-## Despliegue
-
-Cualquier push a la rama `main` se despliega automáticamente en GitHub Pages.
+- `web.css`: estilos de Inicio, Comercios y Restauración.
+- `web.js`: idiomas (ES · VA · EN) y el botón mensual/anual de precios.
+- `styles.css`: estilos de las demás páginas (legales, ayuda, entradas…). No mezclar.
 
 ## Cómo cambiar cosas
 
 | Quiero cambiar… | Edito… |
 |---|---|
-| Colores de la web | Variables CSS al principio de `styles.css` (`--primary`, `--accent`, `--bg`, …) |
-| Textos de la landing | Objeto `I18N.es` dentro de `<script>` al final de `index.html` |
-| Enlaces de las apps | `APP_LINKS` al inicio del `<script>` de `index.html` (sustituir las cadenas vacías) |
-| Contenido legal | Directamente el HTML de `privacy.html` o `terms.html` |
-| Endpoint del backend en reset | `API_BASE` en el `<script>` de `reset.html` |
+| Un texto en castellano | Directamente el HTML de la página |
+| Ese mismo texto en valencià o inglés | `web.js`, en `I18N.va` / `I18N.en`, la clave `tNN` que lleva el elemento en `data-i18n="tNN"` |
+| Colores | Variables al principio de `web.css` |
+| Precios | El HTML de la sección `#precios` de `comercios.html` y `restauracion.html` |
 
-## Idiomas
+Idioma: se elige con los botones ES · VA · EN, con `?lang=va` / `?lang=en` en la dirección, o se recuerda del último uso. Un navegador en catalán/valenciano entra directamente en VA.
 
-La landing (`index.html`) está preparada para Español, Valencià e Inglés. Por ahora solo Español está rellenado. Para activar Valencià o Inglés:
-
-1. Copia el bloque `es: { … }` dentro de `I18N`.
-2. Pégalo bajo `val: {}` o `en: {}` y traduce los valores.
-3. Quita el atributo `disabled` del botón correspondiente en el selector `.lang-switch` del HTML.
+Las versiones anteriores de la web están guardadas fuera de esta carpeta (ver `_LEEME.txt` de la entrega del 25-nov-2026) y en la rama `archivo-web-2026-11` del repositorio.
